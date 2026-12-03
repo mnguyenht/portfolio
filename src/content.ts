@@ -42,6 +42,13 @@ export const repos: Link[] = [
   { label: 'This site’s repo', href: 'https://github.com/mnguyenht/portfolio' },
 ]
 
+// GitHub issues recording who did what; linked quietly at the foot of every page.
+export const buildLog: Link[] = [
+  { label: '#1 Build', href: 'https://github.com/mnguyenht/portfolio/issues/1' },
+  { label: '#2 Placeholders', href: 'https://github.com/mnguyenht/portfolio/issues/2' },
+  { label: '#3 Layout Check', href: 'https://github.com/mnguyenht/portfolio/issues/3' },
+]
+
 // Selected Work, newest and most relevant first (plan: "What goes on the site").
 export const work: Entry[] = [
   {

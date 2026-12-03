@@ -1,4 +1,4 @@
-import { aiNote, person, profiles, repos, useItYourself } from './content.ts'
+import { aiNote, buildLog, person, profiles, repos, useItYourself } from './content.ts'
 import type { Link, Status as StatusName } from './content.ts'
 
 // Internal paths in content.ts are relative ('case/tshirt/'), so they need the site base (/portfolio/).
@@ -91,6 +91,12 @@ export function SiteFooter() {
           ))}
         </ul>
       </div>
+      <p className="mx-auto flex max-w-6xl flex-wrap gap-x-3 px-6 pb-8 text-xs text-neutral-500">
+        <span>Build Log</span>
+        {buildLog.map((l) => (
+          <LinkItem key={l.label} link={l} />
+        ))}
+      </p>
     </footer>
   )
 }

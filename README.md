@@ -1,32 +1,15 @@
-# React + TypeScript + Vite
+# Minh Nguyen · Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Two layouts of the same portfolio, built for the IS117 Build step: **A, Proof First** at `/a/` and **B, Work Index** at `/b/`. Same content, different order and look. Both link to shared case-study pages under `/case/`.
 
-Currently, two official plugins are available:
+Vite + React + TypeScript + Tailwind, built as static pages for GitHub Pages (base path `/portfolio/`).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev     # local preview
+npm run build   # static site in dist/
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+- All copy lives in `src/content.ts`. Text in `[Add: …]` or `[Confirm: …]` is a placeholder, highlighted on the page.
+- Drop the one-page résumé at `public/resume.pdf`.
+- Screenshots go in `public/shots/<id>.png`; then set that entry's `thumb` in `src/content.ts`.

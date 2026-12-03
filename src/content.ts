@@ -165,8 +165,8 @@ export const useItYourself = {
 export const aiNote = {
   title: 'How This Site Was Made',
   paragraphs: [
-    'I planned this site from my career research and chose its reader, its promise and the work-index layout.',
-    'Claude Code drafted the plan and this copy. Codex wrote the code from Claude’s specs, and Claude reviewed each change.',
+    'I planned this site from my career research and chose its reader and its promise.',
+    'Claude Code drafted the plan, this copy and the code, and ran the automated checks.',
     '[Add: what you built or checked yourself, in your words]',
   ],
 }

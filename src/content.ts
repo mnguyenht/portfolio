@@ -75,7 +75,8 @@ export const work: Entry[] = [
     line: '24 Claude Code skills that take an app from plan to deploy: planning, design, optimization, security and deployment. Open source, for other builders to install.',
     links: [{ label: 'Repo', href: 'https://github.com/mnguyenht/bld-package' }],
     // Screen recording of the skills in Claude Code, 3 Dec 2026.
-    thumb: 'shots/bld-package.mp4',
+    // Try: the GIF. Back to the video: 'shots/bld-package.mp4'.
+    thumb: 'shots/bld-package.gif',
   },
   {
     id: 'pushup',
@@ -120,7 +121,8 @@ export const work: Entry[] = [
       },
     ],
     // Phone screen recording of the app, 3 Dec 2026.
-    thumb: 'shots/linkup.mp4',
+    // Try: the GIF. Back to the video: 'shots/linkup.mp4'.
+    thumb: 'shots/linkup.gif',
   },
   {
     id: 'clubthread',

@@ -10,9 +10,12 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@paper-design/shaders-react": "^0.0.84",
     "@tailwindcss/vite": "^4.3.5",
+    "motion": "^14.14.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "reicon-react": "^1.2.6",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {

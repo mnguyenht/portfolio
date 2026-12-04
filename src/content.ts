@@ -17,7 +17,8 @@ export type Entry = {
   links: Link[]
   /** Path under the site base, e.g. 'case/tshirt/'. */
   caseStudy?: string
-  /** Image under public/, e.g. 'shots/cchanoia.png'. null = placeholder box. */
+  /** Image or .mp4 clip under public/, e.g. 'shots/cchanoia.webp'. A clip needs a poster of the
+   *  same name in .webp. null = placeholder box. */
   thumb: string | null
 }
 
@@ -47,6 +48,7 @@ export const buildLog: Link[] = [
   { label: '#1 Build', href: 'https://github.com/mnguyenht/portfolio/issues/1' },
   { label: '#2 Placeholders', href: 'https://github.com/mnguyenht/portfolio/issues/2' },
   { label: '#3 Layout Check', href: 'https://github.com/mnguyenht/portfolio/issues/3' },
+  { label: '#4 Rework', href: 'https://github.com/mnguyenht/portfolio/issues/4' },
 ]
 
 // Selected Work, newest and most relevant first (plan: "What goes on the site").
@@ -54,16 +56,15 @@ export const work: Entry[] = [
   {
     id: 'cchanoia',
     title: 'CorporateConnections Hà Nội A',
-    date: 'Jul 2026',
+    date: 'Jun–Aug 2026',
     label: 'Client',
     status: 'Finished',
-    line: 'A live website for the CorporateConnections Hà Nội A chapter, built on Sanity CMS and Zoho CRM and approved by both client teams.',
-    links: [
-      { label: 'Live site', href: 'https://www.cchanoia.com/' },
-      { label: 'Case study', href: 'case/client/' },
-    ],
-    caseStudy: 'case/client/',
-    thumb: null,
+    line: 'A live bilingual website for the CorporateConnections Hà Nội A chapter, built on Sanity CMS and Zoho CRM and approved by both client teams.',
+    // The site is live and finished; its case study is still planned, so neither layout links
+    // to case/client/ until it's written (peer issue #9).
+    links: [{ label: 'Live site', href: 'https://www.cchanoia.com/' }],
+    // Captured from the live English page, 3 Dec 2026, 1440×900 viewport.
+    thumb: 'shots/cchanoia.webp',
   },
   {
     id: 'bld-package',
@@ -71,9 +72,10 @@ export const work: Entry[] = [
     date: 'Jun–Sep 2026',
     label: 'Open source',
     status: 'Finished',
-    line: 'Agent skills for every step of building an app, which other builders install into Claude Code.',
+    line: '24 Claude Code skills that take an app from plan to deploy: planning, design, optimization, security and deployment. Open source, for other builders to install.',
     links: [{ label: 'Repo', href: 'https://github.com/mnguyenht/bld-package' }],
-    thumb: null,
+    // Screen recording of the skills in Claude Code, 3 Dec 2026.
+    thumb: 'shots/bld-package.mp4',
   },
   {
     id: 'pushup',
@@ -81,7 +83,7 @@ export const work: Entry[] = [
     date: 'May 2026',
     label: 'Course project',
     status: 'Finished',
-    line: 'Applied AI end to end: counts push-up reps in real time (YOLO26), writes its messages with an LLM (OpenRouter) and runs scheduled jobs (Firebase). [Add: who it was for]',
+    line: 'Miss your daily push-ups and it emails your peers about it. It counts reps on camera with YOLO26, writes the message with an LLM through OpenRouter and runs the daily check on Firebase.',
     links: [
       { label: 'Demo video', href: null },
       { label: 'Spec', href: null },
@@ -94,7 +96,7 @@ export const work: Entry[] = [
     date: 'Oct–Nov 2026',
     label: 'Course project',
     status: 'Finished',
-    line: 'A white T-shirt store for a budget shopper, with accounts, a checkout that has a review step, and browser tests that include a negative case.',
+    line: 'A white T-shirt store built around one budget shopper. It has accounts and a checkout with a review step, and its browser tests check what happens when no size is picked.',
     links: [
       { label: 'Live store', href: 'https://standard-issue-is117.vercel.app' },
       { label: 'Repo', href: 'https://github.com/mnguyenht/is117-brand-assignment' },
@@ -109,14 +111,16 @@ export const work: Entry[] = [
     date: 'May 2026',
     label: 'Competition',
     status: 'Finished',
-    line: 'Built with a teammate, with trust and safety and privacy designed in from the start. [Add: what LinkUp does and who it was for]',
+    // From the résumé (Oct 2026).
+    line: 'An Android app that shows college students who’s free so they can set up a quick meetup. Built in Expo and MapLibre with a teammate for the Silicon Valley School of Design competition, with privacy options and trust and safety processes for students.',
     links: [
       {
         label: 'Submission video',
         href: 'https://drive.google.com/file/d/1mnC1yCjYFKKtYtU4N2Fh4lmu0Wa_6D2v/view',
       },
     ],
-    thumb: null,
+    // Phone screen recording of the app, 3 Dec 2026.
+    thumb: 'shots/linkup.mp4',
   },
   {
     id: 'clubthread',
@@ -135,23 +139,51 @@ export const work: Entry[] = [
   },
 ]
 
-// One line each, newest first.
-export const also: { text: string; href?: string }[] = [
-  { text: 'React developer intern, Fabbi (paid), 2025' },
-  { text: 'ProdSystems, 2025', href: 'https://prodsystems.vercel.app/' },
-  { text: 'Directing and editing for Tapyoca Tuesdays and Blazio Sports, 2023–2025' },
-  { text: 'Beta-testing and marketing intern, EUP, 2024' },
-  { text: 'Ascent, 2023–2024', href: 'https://github.com/mnguyenht/Ascent' },
+// One line each, newest first. `detail` is the one or two sentences shown when the row opens
+// (layout A); every detail is taken from the résumé (Oct 2026).
+export const also: { text: string; href?: string; detail: string }[] = [
+  {
+    text: 'React developer intern, Fabbi (paid), 2025',
+    detail:
+      'A paid front-end internship at Fabbi Software, an outsourcing firm that builds software for international companies. Professional developers mentored me while I built React apps with shadcn/ui and shipped them on Vercel.',
+  },
+  {
+    text: 'ProdSystems, 2025',
+    href: 'https://prodsystems.vercel.app/',
+    detail:
+      'A small set of distraction-free productivity tools, built with React, Tailwind and shadcn/ui, with drag and drop from dnd-kit and forms from React Hook Form. Hosted on Vercel.',
+  },
+  {
+    text: 'Directing and editing for Tapyoca Tuesdays and Blazio Sports, 2023–2025',
+    detail:
+      'At Tapyoca Tuesdays I was assistant audio/visual director: I designed the program visuals in Adobe and Figma and ran the live show in OBS. For Blazio Sports I directed and edited recap videos for Holy Trinity High School, one on a $500 budget.',
+  },
+  {
+    text: 'Beta-testing and marketing intern, EUP, 2024',
+    detail:
+      'EUP makes language test-prep apps. I reported UX problems before releases, wrote push notification copy, chose Google Ads keywords and tracked installs in Play Console and Firebase.',
+  },
+  {
+    text: 'Ascent, 2023–2024',
+    href: 'https://github.com/mnguyenht/Ascent',
+    detail:
+      'A cross-platform music app, designed in Figma and built with React Native and Tailwind. Supabase stores the tracks and the user data.',
+  },
 ]
 
 // Layout A's featured case study, pitched like an FDE: problem, constraints, build, result.
 export const featured = {
   entryId: 'cchanoia',
-  problem: '[Add: what the chapter needed, in one or two sentences]',
+  // Layout A's big title; the chapter name stays in the fields below.
+  headline: 'CorporateConnections',
+  // From the résumé (Sep 2026). Each line is something the résumé states.
+  problem:
+    'CorporateConnections, an international networking organization for C-suite leaders, needed a landing page for its Hà Nội A chapter that staff could run without a developer.',
   constraints:
-    'Two client teams had to approve the work, and the site had to fit Sanity CMS and Zoho CRM. [Add: deadline or other limits]',
-  built: '[Add: what you built, in your words]',
-  result: 'Live at cchanoia.com. [Add: one result a reader can check]',
+    'Two teams had to approve it: the chapter’s local staff and the international marketing team. It had to work in two languages, and every asset needed copyright clearance.',
+  built:
+    'A bilingual Next.js site, built with Claude Code and connected to Sanity CMS and Zoho CRM. I also worked with both teams to clear copyright on the assets.',
+  result: 'Both teams approved it. It is live at cchanoia.com and featured on the organization’s official website and social media.',
 }
 
 // Plan's honest-persuasion "Use it yourself" block (reciprocity).
@@ -167,7 +199,7 @@ export const aiNote = {
   paragraphs: [
     'I planned this site from my career research and chose its reader and its promise.',
     'Claude Code drafted the plan, this copy and the code, and ran the automated checks.',
-    '[Add: what you built or checked yourself, in your words]',
+    'I chose layout A, then directed each design pass: the opening’s looks, the motion and what each section holds. I checked each pass in my browser and sent back what to change.',
   ],
 }
 
@@ -202,10 +234,17 @@ export const caseStudies: CaseStudy[] = [
         'Alex, a budget shopper who wants a reliable, cheap, plain white T-shirt. Alex is a persona I chose because it was closest to how I buy one; it is an assumption, not research.',
       ],
       [
-        'A modernist hero after Müller-Brockmann against a postmodernist hero after Weingart, with identical copy. I chose the postmodernist one and themed it as package labeling. [Add: your reason, in a sentence]',
+        'A modernist hero after Müller-Brockmann against a postmodernist hero after Weingart, with identical copy. I chose the postmodernist one and themed it as package labeling. My reason: “It’s about having the theming of everything consistent.”',
       ],
-      ['[Add: what you built yourself]'],
-      ['[Add: how AI helped and what you checked, e.g. the tests you read and the browser checks you ran]'],
+      // From the learning record in is117-brand-assignment (LEARNING.md): the student's own choices and words.
+      [
+        'I chose the shopper, the direction and the package-labeling theme, and wrote the promise: “A white T-shirt is a white T-shirt. But it’ll be a good white T-shirt.” I also made a 3D Spline scene of the shirt, which I later cut because its controls broke and it lagged.',
+        'Claude Code and Codex wrote the code from those decisions.',
+      ],
+      [
+        'Claude Code wrote the store and its browser tests; Codex wrote some store pages from Claude’s specs. I read the negative test and explained it back: with no size picked, nothing goes in the bag and the page says “Please pick a shirt size.”',
+        'After each round I tried the store in my browser and sent back what to change, such as dropping the 3D shirt and giving each page its own composition.',
+      ],
       [
         'My first impression of a draft was "very condescending and too many elements", so the copy was cut and the layout simplified. A peer issue led me to drop the demo price from $28 to $15.',
       ],
@@ -232,7 +271,8 @@ export const caseStudies: CaseStudy[] = [
       ],
       [
         'Team: Jivitesh Duddu (@JivExperimenters) on development and architecture, and me, Minh Nguyen (@mnguyenht), on design, UX and QA.',
-        'My part: the Bonfire audit, the five-field quote form and the itemized demo-estimate receipt layout, and the 15-second classmate check. [Confirm: which of these shipped]',
+        // From my merged PRs (#1, #5, #10) and issues (#6 to #8, #15) in the shared repo, 3 Dec 2026.
+        'Shipped so far: the club merch research (three printers, their positions and our personas) and the docs site (PR #1), plus source and trace checks on our research (issues #6 to #8). Planned: the quote form and the itemized estimate layout, drafted in issue #15.',
       ],
       ['[Add: how AI helped and what you checked]'],
       ['[Add: one piece of feedback and what it changed]'],
@@ -240,7 +280,7 @@ export const caseStudies: CaseStudy[] = [
     links: [
       { label: 'Shared repo', href: 'https://github.com/JivExperimenters/group-business' },
       { label: 'Current version', href: 'https://jivexperimenters.github.io/group-business/' },
-      { label: 'A commit or PR I authored', href: null },
+      { label: 'PR #1 I authored: research and docs site', href: 'https://github.com/JivExperimenters/group-business/pull/1' },
     ],
   },
   {
@@ -258,4 +298,43 @@ export const caseStudies: CaseStudy[] = [
     ],
     links: [{ label: 'Live site', href: 'https://www.cchanoia.com/' }],
   },
+]
+
+// Layout B only. Short facts shown under each work entry, taken from the résumé (Oct 2026).
+// Entries with no résumé facts (standard-issue, clubthread) are left out on purpose.
+export const workFacts: Record<string, string[]> = {
+  cchanoia: [
+    'Featured on the organization’s official social media and website.',
+    'Bilingual Next.js site built with Claude Code, with Zoho CRM and Sanity CMS so staff can run it without a developer.',
+    'Coordinated local staff and the international marketing team to clear copyright on assets; both teams approved.',
+  ],
+  'bld-package': [
+    'An open-source Claude Code agent toolkit for web applications.',
+    'Built over the summer as self-directed study.',
+  ],
+  pushup: [
+    'Missing the daily push-up quota emails your peers an AI-written message about you.',
+    'Counts reps in real time with YOLO26’s AIGym; messages come from OpenRouter, and Firebase scheduled tasks run the daily checks and email.',
+    'A course final project with a spec sheet and demo video; earned full marks.',
+  ],
+  linkup: [
+    'Android app built with Expo and MapLibre using Claude Code.',
+    'Started with Native Base components, then redesigned with the team’s brand system.',
+    'Trust and safety processes, college integration and oversight systems, and privacy options for students.',
+  ],
+}
+
+// Layout B only. From the résumé's Skills line (Oct 2026).
+export const skills: { group: string; items: string[] }[] = [
+  { group: 'Languages', items: ['HTML', 'CSS', 'JavaScript', 'Python', 'TypeScript'] },
+  { group: 'Design and Video', items: ['UX/UI design (Figma)', 'Film making and video editing (Adobe)'] },
+  { group: 'Building', items: ['React and React Native with Tailwind', 'Claude Code'] },
+  { group: 'People', items: ['Public speaking and pitching', 'Project directing', 'Time management', 'Mentorship and tutoring'] },
+]
+
+// Layout B only. From the résumé's Honors section (Oct 2026).
+export const honors: { year: string; title: string; event: string }[] = [
+  { year: '2023', title: 'Silver Medal', event: 'ICTM Regional Mathematics Contest, Illinois' },
+  { year: '2023', title: 'Gold Medal, Individual Debate', event: 'Tournament of Champions, The World Scholar’s Cup, Yale' },
+  { year: '2024', title: 'Semi-Finalist', event: 'NFTE 2024 Regional Youth Entrepreneurship Challenge' },
 ]

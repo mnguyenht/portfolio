@@ -1,3 +1,5 @@
+import { useRef } from 'react'
+import { useInView, useReducedMotion } from 'motion/react'
 import { aiNote, buildLog, person, profiles, repos, useItYourself } from './content.ts'
 import type { Link, Status as StatusName } from './content.ts'
 
@@ -22,19 +24,36 @@ export function LinkItem({ link, className }: { link: Link; className?: string }
   )
 }
 
-// Plain semantic colors, never the accent.
-const dot: Record<StatusName, string> = { Finished: '#16a34a', 'In progress': '#d97706', Planned: '#9ca3af' }
-
 export function Status({ status }: { status: StatusName }) {
+  return <span>{status}</span>
+}
+
+// A muted, looping screen recording. It only downloads when it nears the screen, so a clip far
+// down the page costs nothing on load. The controls give a way to pause it (WCAG 2.2.2); under
+// reduced motion it waits on its poster (the same name, .webp) until play is pressed.
+function Clip({ src, title, className }: { src: string; title: string; className: string }) {
+  const ref = useRef<HTMLVideoElement>(null)
+  const near = useInView(ref, { once: true, margin: '300px' })
+  const reduce = useReducedMotion()
   return (
-    <span className="inline-flex items-center gap-1.5">
-      <span aria-hidden="true" className="size-2 rounded-full" style={{ background: dot[status] }} />
-      {status}
-    </span>
+    <video
+      ref={ref}
+      src={near ? url(src) : undefined}
+      poster={url(src.replace(/\.mp4$/, '.webp'))}
+      aria-label={`${title} demo video`}
+      autoPlay={!reduce}
+      muted
+      loop
+      playsInline
+      controls
+      preload="metadata"
+      className={`object-cover ${className}`}
+    />
   )
 }
 
 export function Thumb({ src, title, className = '' }: { src: string | null; title: string; className?: string }) {
+  if (src?.endsWith('.mp4')) return <Clip src={src} title={title} className={className} />
   if (src) return <img src={url(src)} alt={`${title} screenshot`} loading="lazy" className={`object-cover ${className}`} />
   return (
     <div
@@ -91,10 +110,11 @@ export function SiteFooter() {
           ))}
         </ul>
       </div>
-      <p className="mx-auto flex max-w-6xl flex-wrap gap-x-3 px-6 pb-8 text-xs text-neutral-500">
+      <p className="mx-auto flex max-w-6xl flex-wrap items-baseline gap-x-3 px-6 pb-8 text-xs text-neutral-500">
         <span>Build Log</span>
+        {/* py-1 makes each link a 24px-tall touch target (WCAG 2.5.8). */}
         {buildLog.map((l) => (
-          <LinkItem key={l.label} link={l} />
+          <LinkItem key={l.label} link={l} className="inline-block py-1" />
         ))}
       </p>
     </footer>

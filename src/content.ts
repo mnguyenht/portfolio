@@ -104,7 +104,8 @@ export const work: Entry[] = [
       { label: 'Case study', href: 'case/tshirt/' },
     ],
     caseStudy: 'case/tshirt/',
-    thumb: null,
+    // Captured from the live store's first screen, 6 Dec 2026, 1440×900 viewport.
+    thumb: 'shots/standard-issue.webp',
   },
   {
     id: 'linkup',
@@ -137,7 +138,8 @@ export const work: Entry[] = [
       { label: 'Case study', href: 'case/group/' },
     ],
     caseStudy: 'case/group/',
-    thumb: null,
+    // Captured from the live quote app's first screen, 6 Dec 2026, 1440×900 viewport.
+    thumb: 'shots/clubthread.webp',
   },
 ]
 

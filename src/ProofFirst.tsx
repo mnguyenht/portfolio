@@ -1,9 +1,9 @@
 import { ChevronRight } from 'reicon-react'
-import { aiNote, also, buildLog, featured, person, profiles, useItYourself, work } from './content.ts'
+import { aiNote, also, buildLog, featured, person, profiles, repos, useItYourself, work } from './content.ts'
 import type { Entry } from './content.ts'
 import { Opening } from './opening/Opening.tsx'
 import { Area, Reveal } from './Reveal.tsx'
-import { LinkItem, Thumb, Txt } from './ui.tsx'
+import { LinkItem, Thumb, ThumbLink, Txt } from './ui.tsx'
 
 // Layout A, "Proof first": editorial. Clash Display for titles, Atkinson Hyperlegible
 // for reading, Paper Mono for dates and labels. Ink on paper. On wide screens the blocks
@@ -37,7 +37,7 @@ function Proof({ entry, from }: { entry: Entry; from?: 'right' }) {
     <Reveal as="p" level={2} from={from}>
       <span className="flex flex-wrap gap-x-5 gap-y-1">
         {links.map((l) => (
-          <LinkItem key={l.label} link={l} />
+          <LinkItem key={l.label} link={l} arrow={l === entry.links.find((link) => link.href !== null)} />
         ))}
       </span>
     </Reveal>
@@ -107,11 +107,13 @@ export function ProofFirst() {
 
           <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-12 lg:gap-x-12">
             {/* The screenshot bleeds past the left margin on wide screens. */}
-            <Thumb
-              src={lead.thumb}
-              title={lead.title}
-              className={`aspect-[16/10] w-full border border-ink/10 lg:col-span-7 xl:-ml-16 xl:w-[calc(100%+4rem)] ${LIFT}`}
-            />
+            <ThumbLink entry={lead} className="lg:col-span-7">
+              <Thumb
+                src={lead.thumb}
+                title={lead.title}
+                className={`aspect-[16/10] w-full border border-ink/10 lg:col-span-7 xl:-ml-16 xl:w-[calc(100%+4rem)] ${LIFT}`}
+              />
+            </ThumbLink>
             {/* The links sit after the <dl>, not inside it: a <dl> may only hold term/definition groups. */}
             <div className="lg:col-span-5 lg:pt-10">
               <dl className="grid content-start gap-6 sm:grid-cols-2 lg:grid-cols-1">
@@ -137,16 +139,20 @@ export function ProofFirst() {
         {/* Two projects on a diagonal: the tool wide on the left, the phone app tall and lower on the right. */}
         <Area as="div" effect="smear" className="mt-28 grid gap-20 lg:mt-40 lg:grid-cols-12 lg:gap-x-12">
           <article aria-labelledby={`${tool.id}-title`} className="lg:col-span-7">
-            <Thumb src={tool.thumb} title={tool.title} className={`aspect-[16/10] w-full border border-ink/10 ${LIFT}`} />
+            <ThumbLink entry={tool}>
+              <Thumb src={tool.thumb} title={tool.title} className={`aspect-[16/10] w-full border border-ink/10 ${LIFT}`} />
+            </ThumbLink>
             <ProjectText entry={tool} className="mt-6 lg:ml-[10%]" />
           </article>
           <article aria-labelledby={`${app.id}-title`} className="lg:col-span-4 lg:col-start-9 lg:mt-56">
             {/* Portrait slot: LinkUp is an Android app. */}
-            <Thumb
-              src={app.thumb}
-              title={app.title}
-              className={`aspect-[9/16] w-2/3 max-w-72 border border-ink/10 lg:-ml-10 lg:w-full ${LIFT}`}
-            />
+            <ThumbLink entry={app}>
+              <Thumb
+                src={app.thumb}
+                title={app.title}
+                className={`aspect-[9/16] w-2/3 max-w-72 border border-ink/10 lg:-ml-10 lg:w-full ${LIFT}`}
+              />
+            </ThumbLink>
             <ProjectText entry={app} className="mt-6 lg:-ml-6" />
           </article>
         </Area>
@@ -205,7 +211,7 @@ export function ProofFirst() {
                     {e.links
                       .filter((l) => l.href !== e.caseStudy)
                       .map((l) => (
-                        <LinkItem key={l.label} link={l} />
+                        <LinkItem key={l.label} link={l} arrow={l === e.links.find((link) => link.href !== null)} />
                       ))}
                   </span>
                 </Reveal>
@@ -281,6 +287,11 @@ export function ProofFirst() {
             </p>
             <p className="mt-5 flex flex-wrap gap-x-5 gap-y-1">
               {profiles.map((l) => (
+                <LinkItem key={l.label} link={l} />
+              ))}
+            </p>
+            <p className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
+              {repos.map((l) => (
                 <LinkItem key={l.label} link={l} />
               ))}
             </p>

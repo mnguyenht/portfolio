@@ -13,6 +13,7 @@ export type Preset = {
   upper?: boolean
   scramble?: boolean // plays the decrypt effect when the preset becomes active
   nameIn?: boolean // the name fades, focuses and shrinks in when the preset becomes active (NameIn.tsx)
+  fallback?: string // CSS background shown until the shader or image paints, matching the tone
   hideName?: boolean // the ASCII preset draws the name itself
   grain?: false // opt out of the shared film grain (the preset has its own texture)
   background: (animating: boolean) => ReactNode
@@ -29,7 +30,8 @@ const img = (file: string) => (
 )
 
 // A pool of colour behind the centred name, for backgrounds whose patches fight the text.
-const pool = (color: string, size = '55% 40%', solid = 35) => (
+// ponytail: no preset uses it since the glows were removed (6 Dec); exported so the build keeps it.
+export const pool = (color: string, size = '55% 40%', solid = 35) => (
   <div
     className="absolute inset-0"
     style={{ background: `radial-gradient(ellipse ${size} at 50% 50%, ${color} ${solid}%, transparent 100%)` }}
@@ -54,6 +56,7 @@ export const presets: Preset[] = [
   {
     // Deep Field
     tone: 'dark',
+    fallback: '#0b2545',
     nameClass: `font-wide font-extrabold text-white ${WIDE}`,
     background: (animating) => (
       <MeshGradient
@@ -70,8 +73,13 @@ export const presets: Preset[] = [
     // Top corners sit on dark green, bottom corners on cream.
     tone: 'light',
     topTone: 'dark',
+    fallback: 'linear-gradient(180deg, #264a3f 0%, #264a3f 28%, #f2edcf 46%)',
     nameClass: `font-fraunces font-semibold text-[#1d3a2f] ${BIG}`,
-    background: () => img('green-bars.webp'),
+    background: () => (
+      <>
+        {img('green-bars.webp')}
+      </>
+    ),
   },
   {
     tone: 'dark',
@@ -86,6 +94,7 @@ export const presets: Preset[] = [
   {
     // Live Ink: Paper Shaders' warp in a checker pattern, with blackletter on top.
     tone: 'dark',
+    fallback: '#111314',
     nameClass: `font-pirata text-[#f3fee7] ${BIG}`,
     background: (animating) => (
       <>
@@ -104,14 +113,14 @@ export const presets: Preset[] = [
           shape="checks"
           speed={animating ? 2.5 : 0}
         />
-        {pool('rgba(17,19,20,.92)')}
-        {vignette('rgba(17,19,20,.95)', 25)}
+        {vignette('rgba(17,19,20,.98)', 10)}
       </>
     ),
   },
   {
     // Gold Pillars: the cchanoia gold palette, as warped stripes under that site's heavy grain.
     tone: 'dark',
+    fallback: '#26210f',
     nameClass: `font-wide font-extrabold text-white ${WIDE}`,
     upper: true,
     grain: false,
@@ -130,8 +139,7 @@ export const presets: Preset[] = [
           shape="stripes"
           speed={animating ? 1.2 : 0}
         />
-        {pool('rgba(38,33,15,.75)')}
-        {vignette('rgba(20,17,8,.95)')}
+        {vignette('rgba(20,17,8,.98)', 10)}
         <div
           aria-hidden="true"
           className="absolute inset-0 opacity-85 mix-blend-overlay"
@@ -161,6 +169,7 @@ export const presets: Preset[] = [
     background: (animating) => (
       <div className="absolute inset-0 bg-[#111]">
         <CharField mode="ascii" animating={animating} name="Minh Nguyen." />
+        {vignette('rgba(17,17,17,.9)', 55)}
       </div>
     ),
   },
@@ -178,6 +187,7 @@ export const presets: Preset[] = [
   {
     // Northern Lights: free gradient from backgrounds.supply. Doto is a dot-matrix face.
     tone: 'dark',
+    fallback: '#06161c',
     nameClass: `font-dot font-black text-white ${BIG}`,
     background: () => (
       <>
@@ -193,13 +203,13 @@ export const presets: Preset[] = [
     // No shared grain: the photo has its own.
     tone: 'light',
     bottomTone: 'dark',
+    fallback: 'linear-gradient(180deg, #fde9bf 0%, #f08a45 55%, #6a2519 100%)',
     nameClass: `font-instrument italic text-[#3b1209] ${BIG}`,
     nameIn: true,
     grain: false,
     background: () => (
       <>
         {img('sunset-skyline.webp')}
-        {pool('rgba(239,132,68,.9)', '50% 24%', 50)}
       </>
     ),
   },
@@ -235,29 +245,32 @@ export const presets: Preset[] = [
           angle={90}
           speed={animating ? 1 : 0}
         />
-        {pool('rgba(225,225,228,.85)')}
       </>
     ),
   },
   {
     // Wallpaper: Paper Shaders' dot grid as gold diamonds on bottle green.
     tone: 'dark',
+    fallback: '#204030',
     nameClass: `font-gloock text-[#f3ead3] ${BIG}`,
     grain: false,
     background: () => (
-      <DotGrid
-        {...shader}
-        colorBack="#204030"
-        colorFill="#000000"
-        colorStroke="#bd955b"
-        size={9}
-        gapX={32}
-        gapY={32}
-        strokeWidth={1}
-        sizeRange={0}
-        opacityRange={0}
-        shape="diamond"
-      />
+      <>
+        <DotGrid
+          {...shader}
+          colorBack="#204030"
+          colorFill="#000000"
+          colorStroke="#bd955b"
+          size={9}
+          gapX={32}
+          gapY={32}
+          strokeWidth={1}
+          sizeRange={0}
+          opacityRange={0}
+          shape="diamond"
+        />
+        {vignette('rgba(32,64,48,.9)', 55)}
+      </>
     ),
   },
 ]

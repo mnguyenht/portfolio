@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { aiNote, also, honors, person, skills, work, workFacts } from './content.ts'
-import { AiNote, LinkItem, SiteFooter, SiteHeader, Thumb, Txt, UseItYourself } from './ui.tsx'
+import { AiNote, LinkItem, SiteFooter, SiteHeader, Thumb, ThumbLink, Txt, UseItYourself } from './ui.tsx'
 
 // Layout B, "Work index": editorial and layered. Each section is a track in a video
 // editor: a label on the left, clips with in/out timecodes, and a playhead that
@@ -121,18 +121,20 @@ export function WorkIndex() {
                         {e.links
                           .filter((l) => l.href !== e.caseStudy)
                           .map((l) => (
-                            <LinkItem key={l.label} link={l} className={link} />
+                            <LinkItem key={l.label} link={l} className={link} arrow={l === e.links.find((link) => link.href !== null)} />
                           ))}
                       </p>
                     </div>
                   </div>
-                  <Thumb
-                    src={e.thumb}
-                    title={e.title}
-                    className={`pointer-events-none absolute top-8 right-0 z-10 hidden h-[100px] w-40 border border-ink bg-white p-1.5 shadow-sm duration-200 ease-out motion-safe:transition-transform motion-safe:group-hover:rotate-0 lg:flex ${
-                      i % 2 ? 'rotate-2' : '-rotate-2'
-                    }`}
-                  />
+                  <ThumbLink entry={e} className="absolute top-8 right-0 z-10 hidden h-[100px] w-40 lg:block">
+                    <Thumb
+                      src={e.thumb}
+                      title={e.title}
+                      className={`pointer-events-none ${e.links.some((l) => l.href !== null) ? '' : 'absolute top-8 right-0 z-10'} hidden h-[100px] w-40 border border-ink bg-white p-1.5 shadow-sm duration-200 ease-out motion-safe:transition-transform motion-safe:group-hover:rotate-0 lg:flex ${
+                        i % 2 ? 'rotate-2' : '-rotate-2'
+                      }`}
+                    />
+                  </ThumbLink>
                 </li>
               )
             })}

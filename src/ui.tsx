@@ -1,7 +1,9 @@
 import { useRef } from 'react'
+import type { ReactNode } from 'react'
+import { ArrowUpRight } from 'reicon-react'
 import { useInView, useReducedMotion } from 'motion/react'
 import { aiNote, buildLog, person, profiles, repos, useItYourself } from './content.ts'
-import type { Link, Status as StatusName } from './content.ts'
+import type { Entry, Link, Status as StatusName } from './content.ts'
 
 // Internal paths in content.ts are relative ('case/tshirt/'), so they need the site base (/portfolio/).
 function url(href: string) {
@@ -15,10 +17,16 @@ export function Txt({ text }: { text: string }) {
   return <>{parts.map((part, i) => (i % 2 ? <mark key={i} className="placeholder">{part}</mark> : part))}</>
 }
 
-export function LinkItem({ link, className }: { link: Link; className?: string }) {
+// Other sites and the résumé PDF open in a new tab; pages of this site open in place.
+function newTab(href: string) {
+  return /^https?:|\.pdf$/.test(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {}
+}
+
+export function LinkItem({ link, className, arrow = false }: { link: Link; className?: string; arrow?: boolean }) {
   if (link.href === null) return <span className="placeholder">{link.label} (to add)</span>
   return (
-    <a className={className} href={url(link.href)}>
+    <a className={className} href={url(link.href)} {...newTab(link.href)}>
+      {arrow && <ArrowUpRight size="1em" aria-hidden="true" className="mr-1 inline-block shrink-0 align-[-0.125em]" />}
       {link.label}
     </a>
   )
@@ -26,6 +34,16 @@ export function LinkItem({ link, className }: { link: Link; className?: string }
 
 export function Status({ status }: { status: StatusName }) {
   return <span>{status}</span>
+}
+
+export function ThumbLink({ entry, children, className = '' }: { entry: Entry; children: ReactNode; className?: string }) {
+  const link = entry.links.find((l) => l.href !== null)
+  if (!link || link.href === null) return children
+  return (
+    <a href={url(link.href)} {...newTab(link.href)} aria-label={`${entry.title}: ${link.label}`} className={`block ${className}`}>
+      {children}
+    </a>
+  )
 }
 
 // A muted, looping screen recording. It only downloads when it nears the screen, so a clip far

@@ -99,7 +99,7 @@ export function Opening() {
       {presets.map(
         (p, i) =>
           (i === index || i === nextIndex) && (
-            <div key={i} className="absolute inset-0" style={{ visibility: i === index ? 'visible' : 'hidden' }}>
+            <div key={i} className="absolute inset-0" style={{ visibility: i === index ? 'visible' : 'hidden', background: p.fallback }}>
               {p.background(i === index && live)}
             </div>
           ),
@@ -129,6 +129,10 @@ export function Opening() {
         </p>
       </div>
 
+      <p className={`absolute bottom-16 left-1/2 w-[min(34rem,92vw)] -translate-x-1/2 text-balance text-center font-body text-[15px] leading-snug sm:text-[17px] lg:text-[18px] ${bottom}`}>
+        {person.intro}
+      </p>
+
       {/* The focus ring takes the controls' text colour, which already reads on this preset. */}
       <div className="pointer-events-none absolute inset-0 p-5 sm:p-8 [&_:focus-visible]:outline-current">
         <span className={`absolute left-5 top-5 sm:left-8 sm:top-8 ${button} ${top}`}>
@@ -140,7 +144,7 @@ export function Opening() {
               <li key={p.label}>
                 <LinkItem
                   link={p}
-                  className="inline-flex min-h-6 items-center text-inherit no-underline hover:underline"
+                  className="inline-flex min-h-6 items-center text-inherit underline"
                 />
               </li>
             ))}

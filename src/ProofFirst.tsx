@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { ChevronRight } from 'reicon-react'
 import { aiNote, also, buildLog, featured, person, profiles, repos, useItYourself, work } from './content.ts'
 import type { Entry } from './content.ts'
@@ -20,10 +21,10 @@ const LIFT =
   'transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-safe:hover:-translate-y-1.5 motion-safe:hover:scale-[1.03]'
 
 /** Date · label, plus the status only when it isn't simply "Finished". */
-function Meta({ entry }: { entry: Entry }) {
+function Meta({ entry, onLoad = false }: { entry: Entry; onLoad?: boolean }) {
   const parts = [entry.date, entry.label, entry.status !== 'Finished' && entry.status].filter(Boolean)
   return (
-    <Reveal as="p" level={1} className={EYEBROW}>
+    <Reveal as="p" level={1} onLoad={onLoad} className={EYEBROW}>
       {parts.join(' · ')}
     </Reveal>
   )
@@ -63,6 +64,20 @@ function ProjectText({ entry, className = '' }: { entry: Entry; className?: stri
 }
 
 export function ProofFirst() {
+  const [scrolled, setScrolled] = useState(() => window.scrollY > 0)
+
+  useEffect(() => {
+    if (scrolled) return
+    const onScroll = () => {
+      if (window.scrollY <= 0) return
+      setScrolled(true)
+      window.removeEventListener('scroll', onScroll)
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    onScroll() // Catch scroll restoration between render and subscribing.
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [scrolled])
+
   const byId = (id: string) => work.find((e) => e.id === id)!
   const lead = byId(featured.entryId)
   const [tool, app] = ['bld-package', 'linkup'].map(byId)
@@ -83,20 +98,22 @@ export function ProofFirst() {
       <main className="mx-auto max-w-6xl px-5 sm:px-8">
         {/* Featured client project. The title runs the full width. Left-column text fades and slides
             in a little from the left, the fields on the right from the right, in a quick cascade.
-            It waits until the visitor scrolls a little: the margin puts its start line at 65% of
-            the screen, above where the block sits on first load (the opening is 75% tall). */}
+            Only the eyebrow and heading play after loading; the rest waits for the first scroll and
+            the area's viewport threshold before cascading. */}
         <Area
           aria-labelledby="featured-title"
           effect="fadeNudge"
+          ready={scrolled}
           gap={25}
           margin="0px 0px -35% 0px"
           className="pt-10 lg:pt-14"
         >
-          <Meta entry={lead} />
+          <Meta entry={lead} onLoad />
           {/* 1.75rem on phones keeps "CorporateConnections" on one line at 375px. */}
           <Reveal
             as="h2"
             level={0}
+            onLoad
             className={`${H2} mt-3 text-[1.75rem] sm:text-5xl md:text-6xl lg:text-7xl xl:text-[5.5rem]`}
           >
             <span id="featured-title">{featured.headline}</span>
@@ -107,13 +124,15 @@ export function ProofFirst() {
 
           <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-12 lg:gap-x-12">
             {/* The screenshot bleeds past the left margin on wide screens. */}
-            <ThumbLink entry={lead} className="lg:col-span-7">
-              <Thumb
-                src={lead.thumb}
-                title={lead.title}
-                className={`aspect-[16/10] w-full border border-ink/10 lg:col-span-7 xl:-ml-16 xl:w-[calc(100%+4rem)] ${LIFT}`}
-              />
-            </ThumbLink>
+            <Reveal className="lg:col-span-7">
+              <ThumbLink entry={lead}>
+                <Thumb
+                  src={lead.thumb}
+                  title={lead.title}
+                  className={`aspect-[16/10] w-full border border-ink/10 lg:col-span-7 xl:-ml-16 xl:w-[calc(100%+4rem)] ${LIFT}`}
+                />
+              </ThumbLink>
+            </Reveal>
             {/* The links sit after the <dl>, not inside it: a <dl> may only hold term/definition groups. */}
             <div className="lg:col-span-5 lg:pt-10">
               <dl className="grid content-start gap-6 sm:grid-cols-2 lg:grid-cols-1">

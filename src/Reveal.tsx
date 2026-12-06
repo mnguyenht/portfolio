@@ -42,7 +42,7 @@ type AreaSettings = { effect: Effect; topDown: boolean; gap?: number }
 const AreaContext = createContext<(AreaSettings & { seen: boolean }) | null>(null)
 
 type AreaProps = ComponentPropsWithoutRef<'section'> &
-  Partial<AreaSettings> & { as?: ElementType; margin?: Margin }
+  Partial<AreaSettings> & { as?: ElementType; margin?: Margin; ready?: boolean }
 
 export function Area({
   as: Tag = 'section',
@@ -50,13 +50,14 @@ export function Area({
   topDown = false,
   gap,
   margin = '0px 0px -15% 0px',
+  ready = true,
   children,
   ...rest
 }: AreaProps) {
   const ref = useRef<HTMLElement>(null)
   const seen = useInView(ref, { once: true, margin })
   return (
-    <AreaContext value={{ seen, effect, topDown, gap }}>
+    <AreaContext value={{ seen: ready && seen, effect, topDown, gap }}>
       <Tag ref={ref} {...rest}>
         {children}
       </Tag>
@@ -72,15 +73,17 @@ type Props = {
   level?: 0 | 1 | 2
   /** For the `sides` effect: the side it comes in from. */
   from?: 'left' | 'right'
+  /** Play after the loader opens the gate, without waiting for the area's viewport threshold. */
+  onLoad?: boolean
   className?: string
   children: ReactNode
 }
 
-export function Reveal({ as: Tag = 'div', level = 2, from = 'left', className, children }: Props) {
+export function Reveal({ as: Tag = 'div', level = 2, from = 'left', onLoad = false, className, children }: Props) {
   const area = use(AreaContext)
   const box = useRef<HTMLSpanElement>(null)
   const ownSeen = useInView(box, { once: true, margin: '0px 0px -8% 0px' })
-  const seen = area ? area.seen : ownSeen
+  const seen = onLoad || (area ? area.seen : ownSeen)
   const effect = area?.effect ?? 'smear'
   const smear = effect === 'smear'
   const open = useRevealGate()

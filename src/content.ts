@@ -133,8 +133,8 @@ export const work: Entry[] = [
     status: 'In progress',
     line: 'A quote assistant for campus clubs ordering event shirts from a local print shop. Two-person team; my part is design, UX and QA.',
     links: [
-      { label: 'Shared repo', href: 'https://github.com/JivExperimenters/group-business' },
       { label: 'Current version', href: 'https://jivexperimenters.github.io/group-business/app/b.html' },
+      { label: 'Shared repo', href: 'https://github.com/JivExperimenters/group-business' },
       { label: 'Case study', href: 'case/group/' },
     ],
     caseStudy: 'case/group/',
@@ -282,8 +282,8 @@ export const caseStudies: CaseStudy[] = [
       ['[Add: one piece of feedback and what it changed]'],
     ],
     links: [
-      { label: 'Shared repo', href: 'https://github.com/JivExperimenters/group-business' },
       { label: 'Current version', href: 'https://jivexperimenters.github.io/group-business/app/b.html' },
+      { label: 'Shared repo', href: 'https://github.com/JivExperimenters/group-business' },
       { label: 'PR #1 I authored: research and docs site', href: 'https://github.com/JivExperimenters/group-business/pull/1' },
     ],
   },
